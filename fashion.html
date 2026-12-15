@@ -292,14 +292,23 @@
 
         .topbar {
             background: var(--black);
-            color: rgba(255,255,255,.8);
-            text-align: center;
-            padding: 9px 15px;
+            color: rgba(255,255,255,.88);
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 9px 0;
             font-size: 11px;
             letter-spacing: 1.5px;
             text-transform: uppercase;
             position: relative;
             z-index: 100;
+        }
+        .topbar-track { display:flex; width:max-content; animation:fashionSaleTicker 32s linear infinite; }
+        .topbar-content { display:flex; flex:0 0 auto; align-items:center; gap:28px; padding-right:28px; }
+        .topbar-content span:nth-child(even) { color:var(--gold-light); }
+        @keyframes fashionSaleTicker { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+        @media (prefers-reduced-motion:reduce) {
+            .topbar-track { animation:none; width:100%; justify-content:center; }
+            .topbar-content[aria-hidden="true"] { display:none; }
         }
 
         /* HEADER */
@@ -1241,8 +1250,21 @@
 
 <body>
 
-<div class="topbar">
-    Fashion, Beauty & Style Inspiration
+<div class="topbar" aria-label="Fashion QD sale and contact information">
+    <div class="topbar-track">
+        <div class="topbar-content">
+            <span>FASHION QD IS AVAILABLE FOR SALE</span><span>•</span>
+            <span>FASHION, BEAUTY & LIFESTYLE WEBSITE</span><span>•</span>
+            <span>EMAIL: brandcompany815@gmail.com</span><span>•</span>
+            <span>PAKISTAN: +92 326 9547318</span><span>•</span>
+        </div>
+        <div class="topbar-content" aria-hidden="true">
+            <span>FASHION QD IS AVAILABLE FOR SALE</span><span>•</span>
+            <span>FASHION, BEAUTY & LIFESTYLE WEBSITE</span><span>•</span>
+            <span>EMAIL: brandcompany815@gmail.com</span><span>•</span>
+            <span>PAKISTAN: +92 326 9547318</span><span>•</span>
+        </div>
+    </div>
 </div>
 
 <header>
