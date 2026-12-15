@@ -320,14 +320,38 @@
 
         .topbar {
             background: var(--black);
-            color: rgba(255,255,255,.8);
-            text-align: center;
-            padding: 9px 15px;
+            color: rgba(255,255,255,.88);
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 9px 0;
             font-size: 11px;
             letter-spacing: 1.5px;
             text-transform: uppercase;
             position: relative;
             z-index: 100;
+        }
+
+        .topbar-track {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 28px;
+            width: max-content;
+            padding-left: 100%;
+            animation: fashionSaleTicker 34s linear infinite;
+        }
+
+        .topbar-track span:nth-child(even) {
+            color: var(--gold-light);
+        }
+
+        @keyframes fashionSaleTicker {
+            from { transform: translateX(0); }
+            to { transform: translateX(-100%); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .topbar-track { animation: none; padding-left: 0; width: 100%; justify-content: center; }
         }
 
 
@@ -1854,8 +1878,16 @@
      TOP BAR
 ========================================================= -->
 
-<div class="topbar">
-    Fashion, Beauty & Style Inspiration
+<div class="topbar" aria-label="Website availability notice">
+    <div class="topbar-track">
+        <span>FASHION QD IS AVAILABLE FOR SALE</span>
+        <span aria-hidden="true">•</span>
+        <span>A READY-TO-GROW FASHION, BEAUTY & LIFESTYLE WEBSITE</span>
+        <span aria-hidden="true">•</span>
+        <span>Genuine buyers: brandcompany815@gmail.com</span>
+        <span aria-hidden="true">•</span>
+        <span>FASHION QD IS AVAILABLE FOR SALE</span>
+    </div>
 </div>
 
 
